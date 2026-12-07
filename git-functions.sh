@@ -247,3 +247,7 @@ go-branch() {
         return 1
     fi
 }
+
+mods() {
+    xdg-open "$HOME/.steam/debian-installation/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/Mods/" >/dev/null 2>&1 &
+}
