@@ -22,3 +22,36 @@ addbash() {
     source ~/.bashrc
     echo "Successfully added to ~/.bashrc and reloaded configuration!"
 }
+
+
+# Abre el primer archivo .cbr (orden alfabético) de una carpeta (o del directorio actual)
+cbr1() {
+    local dir="${1:-.}"
+    local files=()
+    shopt -s nullglob nocaseglob
+    files=("$dir"/*.cbr)
+    shopt -u nullglob nocaseglob
+
+    if [ ${#files[@]} -eq 0 ]; then
+        echo "No se encontraron archivos .cbr en: $dir" >&2
+        return 1
+    fi
+
+    mcomix "${files[0]}" >/dev/null 2>&1 &
+}
+
+# Abre todos los archivos .cbr de una carpeta (o del directorio actual)
+cbrall() {
+    local dir="${1:-.}"
+    local files=()
+    shopt -s nullglob nocaseglob
+    files=("$dir"/*.cbr)
+    shopt -u nullglob nocaseglob
+
+    if [ ${#files[@]} -eq 0 ]; then
+        echo "No se encontraron archivos .cbr en: $dir" >&2
+        return 1
+    fi
+
+    mcomix "${files[@]}" >/dev/null 2>&1 &
+}
