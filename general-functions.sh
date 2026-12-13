@@ -55,3 +55,7 @@ cbrall() {
 
     mcomix "${files[@]}" >/dev/null 2>&1 &
 }
+
+mods() {
+    xdg-open "$HOME/.steam/debian-installation/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/Mods/" >/dev/null 2>&1 &
+}
